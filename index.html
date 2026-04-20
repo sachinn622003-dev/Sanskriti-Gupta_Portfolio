@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sanskriti Gupta — From Field to Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --deep-green: #1a2e1a;
+      --forest: #2d4a2d;
+      --sage: #6b8c5e;
+      --gold: #c8973a;
+      --gold-light: #e8b85a;
+      --earth: #8b5e3c;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a4a;
+      --text-light: #7a7a7a;
+      --border: rgba(200,151,58,0.25);
+      --shadow: 0 20px 60px rgba(26,46,26,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 70px;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    nav.scrolled {
+      height: 60px;
+      background: rgba(250,248,244,0.98);
+      box-shadow: 0 2px 30px rgba(26,46,26,0.08);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--deep-green);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-mid);
+      text-decoration: none; position: relative; cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--deep-green); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-contact-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; background: var(--deep-green);
+      color: var(--cream) !important; padding: 0.5rem 1.4rem;
+      border-radius: 2px; transition: background 0.2s !important;
+    }
+    .nav-contact-btn:hover { background: var(--forest) !important; color: var(--gold-light) !important; }
+    .nav-contact-btn::after { display: none !important; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--deep-green); transition: all 0.3s; }
+
+    /* ─── PAGE SYSTEM ─── */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 4rem 10vw;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 30px; height: 1px; background: var(--sage);
+    }
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--deep-green); letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-style: italic; color: var(--earth);
+      margin-bottom: 2.5rem; font-weight: 400;
+    }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem;
+    }
+    .hero-tag {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.45rem 1rem;
+      border: 1px solid var(--border); color: var(--text-mid);
+      border-radius: 2px; background: rgba(255,255,255,0.6);
+    }
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic; color: var(--text-mid);
+      line-height: 1.8; border-left: 3px solid var(--gold);
+      padding-left: 1.2rem; max-width: 480px;
+    }
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: var(--deep-green);
+    }
+    .hero-right::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,46,26,0.3), rgba(107,140,94,0.2));
+      z-index: 1;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr;
+      gap: 3px;
+    }
+    .hero-grid img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.6s; filter: brightness(0.85);
+    }
+    .hero-grid img:hover { transform: scale(1.04); filter: brightness(1); }
+    .hero-grid-item:first-child { grid-row: 1/3; }
+    .hero-grid-item:nth-child(4) { grid-row: 2/4; grid-column: 2; }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 7rem 10vw;
+    }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--sage);
+      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--sage); }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600; color: var(--deep-green);
+      line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .section-body {
+      font-size: 1rem; line-height: 1.8; color: var(--text-mid);
+      max-width: 600px;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* ─── HIGHLIGHTS (HOME) ─── */
+    .highlights {
+      background: var(--cream);
+    }
+    .highlights-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem;
+    }
+    .highlight-card {
+      background: var(--warm-white); border-radius: 4px;
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .highlight-card:hover { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(26,46,26,0.16); }
+    .highlight-card img {
+      width: 100%; height: 220px; object-fit: cover; display: block;
+      transition: transform 0.5s;
+    }
+    .highlight-card:hover img { transform: scale(1.05); }
+    .highlight-card-body { padding: 1.5rem; }
+    .highlight-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; color: var(--deep-green);
+      margin-bottom: 0.75rem;
+    }
+    .highlight-card-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; }
+
+    /* ─── QUOTE BAND ─── */
+    .quote-band {
+      background: var(--deep-green);
+      padding: 5rem 10vw; text-align: center;
+    }
+    .quote-band blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-style: italic; font-weight: 400;
+      color: var(--cream); line-height: 1.6; max-width: 800px; margin: 0 auto 1.5rem;
+    }
+    .quote-band cite {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ─── GEOGRAPHY GALLERY ─── */
+    .gallery-masonry {
+      columns: 4; column-gap: 1rem; margin-top: 3rem;
+    }
+    .gallery-masonry img {
+      width: 100%; margin-bottom: 1rem; display: block;
+      border-radius: 3px; object-fit: cover;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .gallery-masonry img:hover { transform: scale(1.02); filter: brightness(1.05); }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--deep-green) 60%, #0d1a0d 100%);
+      padding: 5rem 10vw;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3rem;
+    }
+    .cta-banner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--cream); font-weight: 400;
+    }
+    .cta-banner p { color: rgba(245,240,232,0.7); margin-top: 0.7rem; font-size: 1rem; }
+    .btn {
+      display: inline-block; padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 2px; cursor: pointer; transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .btn-gold { background: var(--gold); color: var(--deep-green); border: 2px solid var(--gold); }
+    .btn-gold:hover { background: transparent; color: var(--gold); }
+    .btn-outline { background: transparent; color: var(--cream); border: 2px solid rgba(245,240,232,0.5); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── JOURNEY PAGE ─── */
+    .journey-hero {
+      padding: 12rem 10vw 5rem;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+      text-align: center;
+    }
+    .timeline {
+      padding: 4rem 10vw 7rem;
+    }
+    .timeline-item {
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 0; margin-bottom: 0; position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 279px; top: 0; bottom: 0; width: 1px;
+      background: var(--border);
+    }
+    .timeline-year {
+      padding: 3rem 3rem 3rem 0;
+      display: flex; flex-direction: column; align-items: flex-end;
+      position: relative;
+    }
+    .timeline-year::after {
+      content: ''; position: absolute; right: -6px; top: 3.5rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--warm-white);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-year-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .timeline-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--text-mid);
+      text-align: right; margin-top: 0.3rem;
+    }
+    .timeline-content {
+      padding: 2.5rem 0 2.5rem 3rem;
+      border-left: 1px solid var(--border);
+    }
+    .timeline-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; color: var(--deep-green);
+      margin-bottom: 0.8rem;
+    }
+    .timeline-content p {
+      font-size: 0.95rem; color: var(--text-mid); line-height: 1.8;
+      margin-bottom: 0.6rem;
+    }
+    .timeline-img {
+      width: 100%; max-height: 300px; object-fit: cover;
+      border-radius: 3px; margin-top: 1.5rem; display: block;
+    }
+
+    /* ─── ABOUT PAGE ─── */
+    .about-hero {
+      padding: 12rem 10vw 5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-photo {
+      position: relative;
+    }
+    .about-photo img {
+      width: 100%; border-radius: 3px;
+      box-shadow: 20px 20px 0 var(--sage);
+    }
+    .about-photo::before {
+      content: ''; position: absolute;
+      top: -20px; left: -20px; right: 20px; bottom: 20px;
+      border: 2px solid var(--border); border-radius: 3px; z-index: -1;
+    }
+    .edu-section { padding: 4rem 10vw; background: var(--cream); }
+    .edu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+    .edu-card {
+      background: var(--warm-white); border-radius: 4px; overflow: hidden;
+      box-shadow: var(--shadow); transition: transform 0.3s;
+    }
+    .edu-card:hover { transform: translateY(-4px); }
+    .edu-card img {
+      width: 100%; height: 180px; object-fit: cover; display: block;
+    }
+    .edu-card-body { padding: 1.5rem; }
+    .edu-card-degree {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .edu-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--deep-green);
+      margin-bottom: 0.3rem;
+    }
+    .edu-card-school { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 0.5rem; }
+    .edu-card-meta { font-size: 0.8rem; color: var(--sage); font-weight: 500; }
+    .cv-link-wrap { text-align: center; padding: 3rem 10vw; }
+    .cv-link {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-style: italic;
+      color: var(--deep-green); text-decoration: none;
+      border-bottom: 2px solid var(--gold); padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .cv-link:hover { color: var(--gold); }
+
+    .exp-section { padding: 5rem 10vw; }
+    .exp-list { margin-top: 3rem; }
+    .exp-item {
+      display: grid; grid-template-columns: 1fr 3fr; gap: 2rem;
+      padding: 2.5rem 0; border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta {}
+    .exp-role {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem;
+    }
+    .exp-period { font-size: 0.8rem; color: var(--text-light); }
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; color: var(--deep-green);
+      margin-bottom: 0.8rem;
+    }
+    .exp-desc { font-size: 0.93rem; color: var(--text-mid); line-height: 1.8; }
+
+    /* Academic toolkit carousel */
+    .toolkit-section { padding: 4rem 10vw; background: var(--deep-green); }
+    .toolkit-section .section-title { color: var(--cream); }
+    .toolkit-section .section-label { color: var(--sage); }
+    .toolkit-section .section-label::before { background: var(--sage); }
+    .toolkit-carousel { display: flex; gap: 1rem; margin-top: 2rem; overflow-x: auto; padding-bottom: 1rem; }
+    .toolkit-carousel::-webkit-scrollbar { height: 3px; }
+    .toolkit-carousel::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); }
+    .toolkit-carousel::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+    .toolkit-carousel img {
+      height: 300px; width: auto; flex-shrink: 0; object-fit: cover;
+      border-radius: 3px; cursor: pointer;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .toolkit-carousel img:hover { transform: scale(1.03); filter: brightness(1.1); }
+
+    /* ─── CONTACT PAGE ─── */
+    .contact-hero { padding: 12rem 10vw 5rem; text-align: center; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem;
+      padding: 4rem 10vw 7rem; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; color: var(--deep-green);
+      margin-bottom: 2rem;
+    }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px; background: var(--cream);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-detail-text {}
+    .contact-detail-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.2rem; }
+    .contact-detail-val { font-size: 0.95rem; color: var(--text-dark); }
+    .contact-detail-val a { color: var(--deep-green); text-decoration: none; }
+    .contact-detail-val a:hover { color: var(--gold); }
+    .contact-form { background: var(--warm-white); padding: 3rem; border-radius: 4px; box-shadow: var(--shadow); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-group label {
+      display: block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-mid); margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--warm-white); color: var(--text-dark);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      border-radius: 2px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--sage); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--deep-green); color: var(--cream);
+      border: none; border-radius: 2px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--forest); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text-dark); padding: 4rem 10vw 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+      padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 0.3rem;
+    }
+    .footer-brand-name span { color: var(--gold); }
+    .footer-tagline { font-size: 0.8rem; color: rgba(245,240,232,0.5); margin-bottom: 1.5rem; }
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1rem; color: rgba(245,240,232,0.7);
+      line-height: 1.7; border-left: 2px solid var(--gold); padding-left: 1rem;
+    }
+    .footer-col h4 {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.7rem; }
+    .footer-col ul li a, .footer-col ul li span {
+      font-size: 0.88rem; color: rgba(245,240,232,0.6);
+      text-decoration: none; cursor: pointer;
+      transition: color 0.2s; display: block;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 2rem; display: flex;
+      justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(245,240,232,0.35); }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: var(--warm-white); padding: 6rem 2rem 2rem;
+      flex-direction: column; gap: 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.5rem; font-family: 'Cormorant Garamond', serif;
+      color: var(--deep-green); text-decoration: none; cursor: pointer;
+      padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+    .fade-up-2 { animation: fadeUp 0.7s 0.15s ease forwards; opacity: 0; }
+    .fade-up-3 { animation: fadeUp 0.7s 0.3s ease forwards; opacity: 0; }
+    .fade-up-4 { animation: fadeUp 0.7s 0.45s ease forwards; opacity: 0; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 50vh; }
+      .hero-left { padding: 5rem 5vw 3rem; }
+      .about-hero { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-item::after { display: none; }
+      .timeline-year { align-items: flex-start; padding: 1.5rem 0 0; }
+      .timeline-year::after { display: none; }
+      .timeline-content { padding: 1rem 0 2rem; border-left: none; border-top: 1px solid var(--border); }
+      .gallery-masonry { columns: 3; }
+      .cta-banner { grid-template-columns: 1fr; text-align: center; }
+      .cta-banner .btn { align-self: center; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 5vw; }
+      .gallery-masonry { columns: 2; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .about-hero { padding: 10rem 5vw 3rem; }
+    }
+    @media (max-width: 480px) {
+      .gallery-masonry { columns: 2; }
+      .hero-tags { gap: 0.4rem; }
+      .toolkit-carousel img { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <span class="nav-logo" onclick="showPage('home')">SANSKRITI<span>.</span></span>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+    <li><a onclick="showPage('journey')" data-page="journey">My Journey</a></li>
+    <li><a onclick="showPage('projects')" data-page="projects">Projects</a></li>
+    <li><a onclick="showPage('about')" data-page="about">About Me</a></li>
+    <li><a onclick="showPage('contact')" data-page="contact" class="nav-contact-btn">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">Home</a>
+  <a onclick="showPage('journey');toggleMenu()">My Journey</a>
+  <a onclick="showPage('projects');toggleMenu()">Projects</a>
+  <a onclick="showPage('about');toggleMenu()">About Me</a>
+  <a onclick="showPage('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow fade-up">From Field to Future</p>
+      <h1 class="hero-name fade-up-2">SANSKRITI<br><span>GUPTA</span></h1>
+      <p class="hero-subtitle fade-up-3">Development Practitioner &amp; Social Impact Professional</p>
+      <div class="hero-tags fade-up-4">
+        <span class="hero-tag">Community Engagement</span>
+        <span class="hero-tag">Field Research</span>
+        <span class="hero-tag">Social Impact</span>
+        <span class="hero-tag">NCC Cadet</span>
+        <span class="hero-tag">Para-Legal Volunteer</span>
+      </div>
+      <blockquote class="hero-quote fade-up-4">
+        "Motivated and socially driven development practitioner with hands-on experience in community engagement, grassroots outreach, and participatory research."
+      </blockquote>
+    </div>
+    <div class="hero-right">
+      <div class="hero-grid">
+        <div class="hero-grid-item">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/519-7171d6f9/1000264525.webp" alt="NCC">
+        </div>
+        <div class="hero-grid-item">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/526-abdc53a5/1000264586.webp" alt="Para Legal">
+        </div>
+        <div class="hero-grid-item">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/521-7537519d/1000264587.webp" alt="PVR Nest">
+        </div>
+        <div class="hero-grid-item">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/552-8dc8e852/1000264866.webp" alt="AI Training">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <section class="highlights">
+    <div class="section-label">Experience Highlights</div>
+    <h2 class="section-title">Where I've Made<br>My Mark</h2>
+    <div class="divider"></div>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/519-7171d6f9/1000264525.webp" alt="NCC">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">NCC — National Cadet Corps</h3>
+          <p class="highlight-card-text">Engaged in community service through cleanliness drives, awareness rallies, and plantation campaigns. Led first aid workshops and safety trainings, building leadership and discipline.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/526-abdc53a5/1000264586.webp" alt="DSLSA">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">Para Legal Volunteer at Dwarka Court</h3>
+          <p class="highlight-card-text">Assisted in legal aid, counselling, and case record management for vulnerable groups. Worked on domestic violence and family dispute cases.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/521-7537519d/1000264587.webp" alt="PVR Nest">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">PVR Nest</h3>
+          <p class="highlight-card-text">Conducted community field research with women and youth, focusing on health, hygiene, and livelihood awareness. Supported program planning and monitoring.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/552-8dc8e852/1000264866.webp" alt="AI Training">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">AI Training — Future Skills Exposure</h3>
+          <p class="highlight-card-text">Gained hands-on exposure to Artificial Intelligence fundamentals. Explored AI tools to understand their role in social development and innovation.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/527-1fb406ba/1000264685.webp" alt="M3M Foundation">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">M3M Foundation</h3>
+          <p class="highlight-card-text">Conducted community field research and supported the launch of the Saakshar Mitra youth-led literacy campaign as part of the Communication Department.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BAND -->
+  <div class="quote-band">
+    <blockquote>"Driven by Purpose, Grounded in Impact — Bridging grassroots realities with development solutions through law, education, and community engagement."</blockquote>
+    <cite>— Sanskriti Gupta</cite>
+  </div>
+
+  <!-- GEOGRAPHY SECTION -->
+  <section>
+    <div class="section-label">Geography of Experience</div>
+    <h2 class="section-title">A Visual Journey<br>Across Communities</h2>
+    <div class="divider"></div>
+    <p class="section-body">Dedicated to turning ideas into initiatives that inspire sustainable transformation.</p>
+    <div class="gallery-masonry">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/548-d3741f42/1000264809.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/540-4ca33ea9/1000264798.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/542-b8b98f6a/1000264794.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/543-f0fe0b42/1000264803.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/544-b45f0ef2/1000264806.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/530-c36ab869/f8a3b423-8fd2-4741-a8ed-b67dffa563a1-1_all_16353.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/550-8bda40f2/1000264520.jpg" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/541-a25313c9/1000264796.png" alt="">
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div>
+      <h2>A Journey of Service,<br>Learning, and Impact</h2>
+      <p>A portfolio of meaningful work — from community development to social impact projects — designed to inspire collaboration.</p>
+    </div>
+    <a class="btn btn-gold" onclick="showPage('contact')">Let's Connect</a>
+  </div>
+
+  <!-- FOOTER QUOTE -->
+  <section style="background:var(--cream); padding: 4rem 10vw; text-align:center;">
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-style:italic; color:var(--deep-green); margin-bottom:0.5rem;">
+      "न हि ज्ञानेन सदृशं —
+    </p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--earth);">
+      There is nothing equal to <em>Knowledge</em>"
+    </p>
+    <p style="margin-top:1rem; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage);">— Sanskriti Gupta, A Lifelong Learner</p>
+  </section>
+
+</div><!-- /home -->
+
+
+<!-- ════════════════════════════════════════
+     JOURNEY PAGE
+════════════════════════════════════════ -->
+<div id="page-journey" class="page">
+
+  <div class="journey-hero">
+    <div class="section-label" style="justify-content:center;">Chronological Record</div>
+    <h1 class="section-title" style="text-align:center; font-size:clamp(2.5rem,5vw,4rem);">My Journey</h1>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+    <p style="font-size:1.1rem; color:var(--text-mid); max-width:600px; margin:0 auto; text-align:center; line-height:1.8;">
+      From classrooms to communities — every experience has shaped my commitment to social development.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">2021 – Present</span>
+        <span class="timeline-org">NCC</span>
+      </div>
+      <div class="timeline-content">
+        <h3>NCC — Leadership through Service</h3>
+        <p>Being an NCC cadet shaped my discipline, resilience, and sense of service. I participated in PM Rally Camp, CATC Camp, and a medical service camp at Army Base Hospital, Dwarka, while also mentoring juniors in drills, parades, and first aid activities.</p>
+        <p>I learned rifle shooting, survival practices, and leadership in group formations, ultimately earning my 'C Certificate' with an 'A' grade. I also represented my unit in cultural expressions through dance performances.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/554-133165e6/1000266059.webp" alt="NCC">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">2023–2024</span>
+        <span class="timeline-org">DSLSA</span>
+      </div>
+      <div class="timeline-content">
+        <h3>DSLSA — Para-Legal Volunteering</h3>
+        <p>I supported vulnerable groups through counselling, documentation, and administrative tasks at Dwarka Court. I assisted in cases relating to domestic violence, family disputes, and women's legal rights.</p>
+        <p>Prior to this, I attended a Basic Para-Legal Volunteer Training Session, learning about legal rights, constitutional provisions, and the functioning of para-legal services.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/562-579be706/1000266073.webp" alt="DSLSA">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">2023</span>
+        <span class="timeline-org">Delhi Traffic Police</span>
+      </div>
+      <div class="timeline-content">
+        <h3>Road Safety Awareness Campaign</h3>
+        <p>I participated in the Special Safe Riding Training Programme, a 3-day road safety campaign led by Delhi Traffic Police. The program focused on traffic regulations, safe driving practices, and the importance of pedestrian rights.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/564-5598b345/1000264682.webp" alt="Road Safety">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">2023</span>
+        <span class="timeline-org">Early Childhood</span>
+      </div>
+      <div class="timeline-content">
+        <h3>Teaching Pre-Schoolers — Edutainment</h3>
+        <p>I designed and conducted interactive sessions for pre-school children, blending education with entertainment. Using self-developed teaching materials, I facilitated fun learning through small competitions, games, dance activities, and storytelling.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/565-c420329c/1000266074.webp" alt="Teaching">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">2024</span>
+        <span class="timeline-org">PVR Nest</span>
+      </div>
+      <div class="timeline-content">
+        <h3>PVR Nest — Community Research &amp; Field Work</h3>
+        <p>I worked with women and youth in marginalized communities, conducting surveys, focus group discussions, and participatory research. As part of a field internship in Mayapuri, I conducted need assessments focusing on menstrual hygiene, nutrition, and sanitation challenges.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/558-241032e7/1000266056.webp" alt="PVR Nest">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">April 2025</span>
+        <span class="timeline-org">AI Training</span>
+      </div>
+      <div class="timeline-content">
+        <h3>AI Training Program — Facilitator</h3>
+        <p>Had the opportunity to conduct an AI Training Program for professionals from a partner organization. I designed and led an engaging session on image generation with Meta AI, combining explanation, live demonstration, and interactive hands-on practice.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/569-c2bf35a5/1000264860.webp" alt="AI Training">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">July–Aug 2025</span>
+        <span class="timeline-org">M3M Foundation</span>
+      </div>
+      <div class="timeline-content">
+        <h3>M3M Foundation — Campaigns &amp; Communication</h3>
+        <p>At M3M Foundation, I contributed to the Saakshar Mitra Campaign, where I designed campaign strategies, created collaterals, compiled newsletters, and managed documentation. My role extended to volunteer mobilization, content reporting, and storytelling.</p>
+        <p>I was entrusted with a special opportunity during the launch event of Saakshar Mitra, representing the communications team and contributing to branding and outreach of this flagship initiative.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/557-6473cbdc/1000247685.webp" alt="M3M Foundation">
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">
+        <span class="timeline-year-label">2025</span>
+        <span class="timeline-org">College</span>
+      </div>
+      <div class="timeline-content">
+        <h3>College Campaigns &amp; Capacity Building</h3>
+        <p>I participated in awareness campaigns such as SWASH (Water, Sanitation &amp; Hygiene) to promote behavioral change among peers and organized workshops on AI tools for digital empowerment.</p>
+        <img class="timeline-img" src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/686-5e97c03a/IMG-20251113-WA0002.webp" alt="College Campaigns">
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /journey -->
+
+
+<!-- ════════════════════════════════════════
+     PROJECTS PAGE
+════════════════════════════════════════ -->
+<div id="page-projects" class="page">
+
+  <div class="journey-hero">
+    <div class="section-label" style="justify-content:center;">Portfolio</div>
+    <h1 class="section-title" style="text-align:center; font-size:clamp(2.5rem,5vw,4rem);">Projects &amp; Impact Stories</h1>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+    <p style="font-size:1.1rem; color:var(--text-mid); max-width:600px; margin:0 auto; text-align:center; line-height:1.8;">
+      A collection of initiatives and collaborations that have shaped communities and inspired growth.
+    </p>
+  </div>
+
+  <section>
+    <div class="highlights-grid" style="margin-top:0;">
+
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/557-6473cbdc/1000247685.webp" alt="Saakshar Mitra">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">Saakshar Mitra Campaign — M3M Foundation</h3>
+          <p class="highlight-card-text">Youth-led literacy campaign. Designed strategies, created collaterals, compiled newsletters, and managed documentation. Represented the communications team at the launch event.</p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/558-241032e7/1000266056.webp" alt="Mayapuri Field Work">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">Mayapuri Field Internship — PVR Nest</h3>
+          <p class="highlight-card-text">Need assessments on menstrual hygiene, nutrition, and sanitation. Organized interactive sessions and awareness drives with women and youth in marginalized communities.</p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/562-579be706/1000266073.webp" alt="DSLSA">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">Para-Legal Volunteer — DSLSA Dwarka Court</h3>
+          <p class="highlight-card-text">Assisted vulnerable groups through counselling, documentation, and case management. Focused on domestic violence and family disputes, connecting survivors with legal authorities.</p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/569-c2bf35a5/1000264860.webp" alt="AI Training">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">AI Training Program — Tech for Social Good</h3>
+          <p class="highlight-card-text">Conducted an interactive AI training session for professionals on image generation with Meta AI. Delivered live demonstrations and hands-on practice sessions.</p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/565-c420329c/1000266074.webp" alt="Preschool">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">Edutainment Sessions — Early Childhood Learning</h3>
+          <p class="highlight-card-text">Designed self-made teaching materials for pre-school children. Combined games, dance, and storytelling with distribution of nutrition kits and small rewards.</p>
+        </div>
+      </div>
+
+      <div class="highlight-card">
+        <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/554-133165e6/1000266059.webp" alt="NCC Service">
+        <div class="highlight-card-body">
+          <h3 class="highlight-card-title">NCC Community Service Projects</h3>
+          <p class="highlight-card-text">Led cleanliness drives, plantation campaigns, first aid camps, and awareness rallies. Earned 'C Certificate' with 'A' grade. Participated in PM Rally and CATC camps.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="quote-band">
+    <blockquote>"Every project is a step toward a more equitable, informed, and empowered community."</blockquote>
+    <cite>— Sanskriti Gupta</cite>
+  </div>
+
+</div><!-- /projects -->
+
+
+<!-- ════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="about-hero">
+    <div>
+      <div class="section-label">Who I Am</div>
+      <h1 class="section-title" style="font-size:clamp(2rem,4vw,3.5rem);">About Me</h1>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-style:italic; color:var(--earth); margin-bottom:1.5rem;">
+        "Exploring Growth Through Learning, Service, and Leadership"
+      </p>
+      <div class="divider"></div>
+      <p style="font-size:0.95rem; color:var(--text-mid); line-height:1.9; margin-bottom:1rem;">
+        I am Sanskriti Gupta, a development practitioner committed to bridging grassroots realities with meaningful solutions. My journey spans NCC service, legal volunteering, community field research, and academic excellence.
+      </p>
+      <p style="font-size:0.95rem; color:var(--text-mid); line-height:1.9; margin-bottom:2rem;">
+        Currently pursuing my Master's in Development Communication and Extension at Lady Irwin College, Delhi University, I bring both academic grounding and field experience to every initiative I undertake.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <span style="font-size:0.8rem; background:var(--cream); padding:0.5rem 1.2rem; border-radius:2px; color:var(--deep-green); font-weight:500;">📍 New Delhi, India</span>
+        <a href="tel:+919953675361" style="font-size:0.8rem; background:var(--deep-green); padding:0.5rem 1.2rem; border-radius:2px; color:var(--cream); font-weight:500; text-decoration:none;">📞 +91 99536 75361</a>
+        <a href="mailto:sanskritigupta1614@gmail.com" style="font-size:0.8rem; background:var(--gold); padding:0.5rem 1.2rem; border-radius:2px; color:var(--deep-green); font-weight:600; text-decoration:none;">✉ Email Me</a>
+      </div>
+    </div>
+    <div class="about-photo">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/672-b133be54/IMG-20251112-WA0022.jpg" alt="Sanskriti Gupta">
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="edu-section">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Educational Details</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+
+      <div class="edu-card">
+        <a href="https://share.google/z4GdgZWeHMvEcis6I" target="_blank">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/709-a2d95707/472373871_564849626522898_9108388853946651447_n.webp" alt="School Class X">
+        </a>
+        <div class="edu-card-body">
+          <div class="edu-card-degree">Secondary Certificate (Class X)</div>
+          <div class="edu-card-title">Govt. Girls Senior Secondary School</div>
+          <div class="edu-card-school">Mohan Garden, New Delhi</div>
+          <div class="edu-card-meta">2017 · 86.7%</div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <a href="https://schools.org.in/west-delhi/07070113501/govt-sarvodaya-kanya-vidyalaya-kakrola-new-delhi.html" target="_blank">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/682-9d2a2348/366704556_122095920548015873_4626840919755449242_n.webp" alt="School Class XII">
+        </a>
+        <div class="edu-card-body">
+          <div class="edu-card-degree">Higher Secondary Certificate (Class XII)</div>
+          <div class="edu-card-title">Govt. Girls Sr. Secondary School</div>
+          <div class="edu-card-school">Kakrola Mor, New Delhi</div>
+          <div class="edu-card-meta">2019 · 82.7%</div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <a href="https://share.google/9tHyAcOtN7hH9hnCH" target="_blank">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/693-d7eed48a/1608721550phpavg2F2.webp" alt="Lakshmibai College">
+        </a>
+        <div class="edu-card-body">
+          <div class="edu-card-degree">Bachelor's Degree</div>
+          <div class="edu-card-title">Home Science Honours</div>
+          <div class="edu-card-school">Lakshmibai College, Delhi University</div>
+          <div class="edu-card-meta">2024 · CGPA 8.216</div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <a href="https://share.google/qEceP77Ow5mieYDCs" target="_blank">
+          <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/694-b4954baf/DSC_0382-1024x678.webp" alt="Lady Irwin College">
+        </a>
+        <div class="edu-card-body">
+          <div class="edu-card-degree">Master's Degree (Current)</div>
+          <div class="edu-card-title">Development Communication &amp; Extension</div>
+          <div class="edu-card-school">Lady Irwin College, Delhi University</div>
+          <div class="edu-card-meta">2024 – Present</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CV Link -->
+  <div class="cv-link-wrap">
+    <a class="cv-link" href="https://docs.google.com/document/d/1OyzGeglTpIIPDXD1fTwvrmUmP6KovJCRiokUpsd4Tlc/edit?usp=drivesdk" target="_blank">
+      📄 Click for the official blueprint — My CV
+    </a>
+  </div>
+
+  <!-- Academic Toolkit -->
+  <div class="toolkit-section">
+    <div class="section-label">Academic Foundation</div>
+    <h2 class="section-title">My Academic Toolkit</h2>
+    <p style="color:rgba(245,240,232,0.7); margin-top:0.5rem; margin-bottom:1.5rem;">Core papers and concepts driving my work</p>
+    <div class="toolkit-carousel">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/677-74bc3a90/IMG-20251112-WA0026.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/678-be40a734/IMG-20251112-WA0025.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/676-2bc7c662/IMG-20251112-WA0029.webp" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/689-ec135f04/IMG-20251113-WA0001.jpg" alt="">
+      <img src="https://sanskritiguptacom-from-field-to-future3.odoo.com/web/image/690-5ee2849e/IMG-20251113-WA0000.webp" alt="">
+    </div>
+  </div>
+
+  <!-- Experiences -->
+  <div class="exp-section">
+    <div class="section-label">Professional Background</div>
+    <h2 class="section-title">Experiences That Shaped Me</h2>
+    <div class="divider"></div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-role">NCC</div>
+          <div class="exp-period">2021 – Present</div>
+        </div>
+        <div>
+          <div class="exp-title">National Cadet Corps — Cadet</div>
+          <p class="exp-desc">Organized and participated in cleanliness drives, awareness rallies, and tree plantation campaigns. Led and assisted in first aid camps, basic defence skill workshops, and community safety activities. Currently associated with NCC's social service wing, supporting ongoing community initiatives.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-role">AI Facilitator</div>
+          <div class="exp-period">April 2025</div>
+        </div>
+        <div>
+          <div class="exp-title">AI Training Program — Facilitator</div>
+          <p class="exp-desc">Conducted interactive training on AI image generation using Meta AI for professionals. Delivered live demonstrations, hands-on practice, and one-on-one doubt clearing sessions. Received positive participant feedback and appreciation.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-role">PVR Nest</div>
+          <div class="exp-period">September 2024</div>
+        </div>
+        <div>
+          <div class="exp-title">Field Intern — PVR Nest, Mayapuri</div>
+          <p class="exp-desc">Facilitated community-level meetings and needs assessments with underserved groups. Supported implementation of awareness activities related to menstrual hygiene, extra earning activities, and nutritional requirements. Participated in public events and helped organize inclusive programs for women, children, and youth.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-role">M3M Foundation</div>
+          <div class="exp-period">July–Aug 2025</div>
+        </div>
+        <div>
+          <div class="exp-title">Intern — Communication &amp; Campaign Support</div>
+          <p class="exp-desc">Supported the launch of the Saakshar Mitra youth-led campaign as part of the Communication Department. Contributed to campaign branding, outreach materials, and event coordination. Documented field activities through photos, videos, and reports.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-role">DSLSA</div>
+          <div class="exp-period">2023–2024</div>
+        </div>
+        <div>
+          <div class="exp-title">Para Legal Volunteer — Dwarka Court</div>
+          <p class="exp-desc">Maintained case records for domestic violence and family disputes. Assisted vulnerable groups by counselling and connecting them with legal authorities. Took part in Para Legal Volunteer Training Sessions on constitutional rights and justice provisions.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-role">Volunteer</div>
+          <div class="exp-period">2023</div>
+        </div>
+        <div>
+          <div class="exp-title">Preschool Learning Session — Volunteer</div>
+          <p class="exp-desc">Designed fun educational materials and led sessions with preschoolers. Combined edutainment games, dance, and small competitions, followed by gift and nutrition kit distribution. Focused on making learning joyful, inclusive, and interactive.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="quote-band">
+    <blockquote>"Every step — from camps to classrooms — has been a journey of impact and growth."</blockquote>
+    <cite>— Sanskriti Gupta</cite>
+  </div>
+
+</div><!-- /about -->
+
+
+<!-- ════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="contact-hero">
+    <div class="section-label" style="justify-content:center;">Get In Touch</div>
+    <h1 class="section-title" style="text-align:center; font-size:clamp(2.5rem,5vw,4rem);">Contact Me</h1>
+    <div class="divider" style="margin:1.5rem auto;"></div>
+    <p style="font-size:1.05rem; color:var(--text-mid); max-width:500px; margin:0 auto;">
+      Contact me about anything related to community work, collaboration, or social impact. I'll get back to you as soon as possible.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's connect and create impact together.</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-label">Location</div>
+          <div class="contact-detail-val">New Delhi, India</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-val"><a href="tel:+919953675361">+91 99536 75361</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉</div>
+        <div class="contact-detail-text">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-val"><a href="mailto:sanskritigupta1614@gmail.com">sanskritigupta1614@gmail.com</a></div>
+        </div>
+      </div>
+      <div style="margin-top:3rem; padding:2rem; background:var(--cream); border-radius:4px;">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-style:italic; color:var(--deep-green); line-height:1.6;">
+          "न हि ज्ञानेन सदृशं —<br>
+          <span style="font-size:1.1rem; color:var(--earth);">There is nothing equal to Knowledge"</span>
+        </p>
+        <p style="margin-top:0.8rem; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage);">Once a Cadet, Always a Cadet</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div style="margin-bottom:2rem;">
+        <p style="font-size:0.7rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--sage);">SEND A MESSAGE</p>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:600; color:var(--deep-green); margin-top:0.3rem;">I'd love to hear from you</h3>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Name *</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Company / Organization</label>
+          <input type="text" placeholder="Organization name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject *</label>
+        <input type="text" placeholder="What's this about?">
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea placeholder="Tell me more about your project or inquiry…"></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+
+</div><!-- /contact -->
+
+
+<!-- ─── FOOTER (global) ─── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">SANSKRITI<span>.</span>GUPTA</div>
+      <div class="footer-tagline">Development Practitioner &amp; Social Impact Professional</div>
+      <blockquote class="footer-quote">
+        "न हि ज्ञानेन सदृशं —<br>There is nothing equal to <em>Knowledge</em>"
+      </blockquote>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('journey')">My Journey</a></li>
+        <li><a onclick="showPage('projects')">Projects</a></li>
+        <li><a onclick="showPage('about')">About Me</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><span>📍 New Delhi, India</span></li>
+        <li><a href="tel:+919953675361">📞 +91 99536 75361</a></li>
+        <li><a href="mailto:sanskritigupta1614@gmail.com">✉ Email Me</a></li>
+        <li><a href="https://docs.google.com/document/d/1OyzGeglTpIIPDXD1fTwvrmUmP6KovJCRiokUpsd4Tlc/edit?usp=drivesdk" target="_blank">📄 View CV</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sanskriti Gupta. All Rights Reserved.</p>
+    <p style="color:rgba(245,240,232,0.2);">Once a Cadet, Always a Cadet</p>
+  </div>
+</footer>
+
+<script>
+  // ─── PAGE NAVIGATION ───
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ─── NAVBAR SCROLL ───
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ─── HAMBURGER MENU ───
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('open');
+  }
+
+  // ─── CONTACT FORM SUBMIT ───
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    this.textContent = 'Message Sent ✓';
+    this.style.background = 'var(--sage)';
+    setTimeout(() => {
+      this.textContent = 'Send Message →';
+      this.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
